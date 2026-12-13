@@ -3,9 +3,8 @@
 import os
 
 SENTENCE = (
-    "★★☆☆☆ — he ignored me all month, then at 2:17 a.m. bought a $43 phone "
-    "case for a phone he doesn't own and called it 'basically free with "
-    "points.'"
+    "★★☆☆☆ — I had rent money until he spent $19 on a candle called "
+    "'Financial Stability.'"
 )
 MAX_CHARS = 199
 REQUIRED_MARKERS = ("★★☆☆☆",)
@@ -24,6 +23,8 @@ def validate(text):
     for marker in REQUIRED_MARKERS:
         if marker not in text:
             raise ValueError(f"entry must contain {marker!r}")
+    if "candle" not in text:
+        raise ValueError("entry must contain 'candle'")
     return text
 
 
